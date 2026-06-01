@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rhythm by Palmera — Drinks Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f7f3ec;
+  --bg2:      #f2ece2;
+  --surface:  #ede7db;
+  --card:     #e8e0d2;
+  --gold:     #9a7b3c;
+  --gold2:    #b8934a;
+  --gold3:    #d4aa62;
+  --amber:    #c4923a;
+  --text:     #1e1a14;
+  --text2:    #3d3426;
+  --muted:    #8a7d65;
+  --line:     rgba(154,123,60,0.18);
+  --line2:    rgba(154,123,60,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* grain */
+body::after {
+  content:'';
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;mix-blend-mode:multiply;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(196,146,58,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(196,146,58,0.07) 0%, transparent 45%),
+    linear-gradient(160deg, #f9f5ee 0%, #ede6d8 100%);
+}
+
+/* decorative large circle */
+.cover::before {
+  content:'';
+  position:absolute; width:700px; height:700px; border-radius:50%;
+  border: 1px solid rgba(154,123,60,0.10);
+  top:50%; left:50%; transform:translate(-50%,-52%);
+  
+}
+.cover::after {
+  content:'';
+  position:absolute; width:450px; height:450px; border-radius:50%;
+  border: 1px solid rgba(154,123,60,0.14);
+  top:50%; left:50%; transform:translate(-50%,-52%);
+  
+}
+
+
+}
+
+/* corner ornaments */
+.corner{position:absolute;width:72px;height:72px;}
+.c-tl{top:28px;left:28px;}
+.c-tr{top:28px;right:28px;transform:scaleX(-1);}
+.c-bl{bottom:28px;left:28px;transform:scaleY(-1);}
+.c-br{bottom:28px;right:28px;transform:scale(-1,-1);}
+
+.cover-content {
+  position:relative; text-align:center; z-index:2;
+  
+}
+
+
+}
+
+.cover-eyebrow {
+  font-size:9px; letter-spacing:7px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:28px;
+  
+}
+
+.cover-script {
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(80px,15vw,136px);
+  font-style:italic; font-weight:300;
+  color:var(--text); line-height:.9; letter-spacing:-3px;
+  
+}
+
+.cover-by {
+  font-size: clamp(11px,1.6vw,13px);
+  font-weight:500; letter-spacing:7px; text-transform:uppercase;
+  color:var(--gold2); margin-top:10px;
+  
+}
+
+.cover-divider {
+  display:flex; align-items:center; gap:14px;
+  margin:36px auto; justify-content:center;
+  
+}
+.cover-divider span {
+  height:1px; width:56px;
+  background:linear-gradient(to right, transparent, var(--gold3));
+}
+.cover-divider span:last-child {
+  background:linear-gradient(to left, transparent, var(--gold3));
+}
+.cover-divider i {
+  display:block; width:5px; height:5px;
+  background:var(--gold3); transform:rotate(45deg); font-style:normal;
+}
+
+.cover-title {
+  font-family:'Playfair Display',serif;
+  font-size: clamp(16px,3.5vw,26px);
+  font-weight:400; letter-spacing:10px; text-transform:uppercase;
+  color:var(--text2);
+  
+}
+
+.scroll-hint {
+  position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  font-size:8px; letter-spacing:4px; text-transform:uppercase; color:var(--muted);
+  
+}
+.scroll-dot {
+  width:1px; height:36px;
+  background:linear-gradient(to bottom, var(--gold3), transparent);
+  
+}
+
+  50.01%{transform-origin:bottom;}
+  100%{transform:scaleY(0);transform-origin:bottom;}
+}
+
+/* ── NAV ── */
+.nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(247,243,236,0.95);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 24px rgba(154,123,60,0.06);
+}
+.nav-inner {
+  max-width:960px; margin:0 auto;
+  display:flex; align-items:center; height:52px;
+  gap:2px; padding:0 20px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav a {
+  font-size:9px; font-weight:400; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--muted);
+  text-decoration:none; white-space:nowrap;
+  padding:8px 11px; border-radius:2px;
+  transition:color .25s;
+  position:relative;
+}
+.nav a::after {
+  content:''; position:absolute; bottom:5px; left:11px; right:11px;
+  height:1px; background:var(--gold2);
+  transform:scaleX(0); transition:transform .25s;
+}
+.nav a:hover{color:var(--gold);}
+.nav a:hover::after{transform:scaleX(1);}
+
+/* ── SECTIONS ── */
+.section {
+  max-width:840px; margin:0 auto;
+  padding:60px 20px;
+  border-bottom:1px solid rgba(154,123,60,0.10);
+  position:relative;
+  
+  
+}
+
+.section:last-of-type{border-bottom:none;}
+
+/* subtle warm glow behind each section */
+.section::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(196,146,58,0.04) 0%, transparent 65%);
+  pointer-events:none;
+}
+
+.section-header{text-align:center;margin-bottom:56px;}
+
+.section-label {
+  display:block; font-size:9px; letter-spacing:6px;
+  text-transform:uppercase; color:var(--gold2);
+  margin-bottom:12px; opacity:.75;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,6vw,36px);
+  font-weight:400; font-style:italic;
+  color:var(--text); line-height:1.1;
+}
+
+.section-ornament {
+  display:flex; align-items:center; gap:14px;
+  justify-content:center; margin-top:18px;
+}
+.section-ornament span {
+  height:1px; width:50px;
+  background:linear-gradient(to right, transparent, var(--gold3));
+}
+.section-ornament span:last-child{background:linear-gradient(to left,transparent,var(--gold3));}
+.section-ornament i{
+  display:block; width:4px; height:4px;
+  background:var(--gold3); transform:rotate(45deg); font-style:normal;
+}
+
+/* ── ITEM ── */
+.item {
+  display:grid; grid-template-columns:1fr auto;
+  gap:0 28px; padding:20px 0;
+  border-bottom:1px solid var(--line2);
+  position:relative; transition:background .3s;
+  cursor:default;
+}
+.item:last-of-type{border-bottom:none;}
+.item::before {
+  content:'';
+  position:absolute; left:-14px; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom, var(--gold2), var(--gold3));
+  transform:scaleY(0); transform-origin:bottom;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+  border-radius:2px;
+}
+.item:hover::before{transform:scaleY(1);}
+.item:hover{background:rgba(196,146,58,0.04); border-radius:2px;}
+
+.item-name {
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  font-weight:400; color:var(--text); line-height:1.3;
+  transition:color .25s;
+}
+.item:hover .item-name{color:var(--gold);}
+
+.item-price {
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+  font-weight:500; color:var(--gold);
+  letter-spacing:1px; white-space:nowrap; padding-top:3px;
+}
+
+.item-desc {
+  font-size:10.5px; font-weight:300;
+  color:var(--muted); line-height:1.9;
+  margin-top:5px; grid-column:1/-1;
+  letter-spacing:.8px; text-transform:uppercase;
+}
+
+/* ── SPIRITS TABLE ── */
+.cat-label {
+  font-size:9px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--gold2); margin:44px 0 14px; opacity:.65;
+}
+.cat-label:first-of-type{margin-top:0;}
+
+.spirits-header {
+  display:grid; grid-template-columns:1fr 100px 100px;
+  padding:8px 0 10px;
+  border-bottom:1px solid rgba(154,123,60,0.2);
+  margin-bottom:2px;
+}
+.spirits-header span {
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); opacity:.6; text-align:right;
+}
+.spirits-header span:first-child{text-align:left;}
+
+.spirit-row {
+  display:grid; grid-template-columns:1fr 100px 100px;
+  padding:13px 0;
+  border-bottom:1px solid rgba(154,123,60,0.07);
+  transition:background .2s; cursor:default;
+}
+.spirit-row:last-child{border-bottom:none;}
+.spirit-row:hover{background:rgba(196,146,58,0.05); border-radius:2px;}
+
+.spirit-name {
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  font-weight:400; color:var(--text); transition:color .25s;
+}
+.spirit-row:hover .spirit-name{color:var(--gold);}
+
+.spirit-price {
+  font-size:12px; font-weight:300; color:var(--muted);
+  text-align:right; letter-spacing:.5px; transition:color .25s;
+}
+.spirit-row:hover .spirit-price{color:var(--gold2);}
+
+/* ── ALLERGEN ── */
+.allergen {
+  text-align:center; padding:44px 32px;
+  border-top:1px solid var(--line);
+  background:linear-gradient(to bottom, transparent, rgba(196,146,58,0.03));
+}
+.allergen p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px; font-style:italic;
+  color:var(--muted); line-height:2;
+}
+
+/* ── FOOTER ── */
+.footer {
+  padding:80px 20px; text-align:center;
+  background: linear-gradient(to bottom, var(--bg2), var(--surface));
+  position:relative;
+}
+.footer::before {
+  content:''; display:block; height:1px;
+  background:linear-gradient(to right, transparent, var(--gold3), transparent);
+  opacity:.5; margin-bottom:56px;
+}
+.footer-script {
+  font-family:'Cormorant Garamond',serif;
+  font-size:60px; font-style:italic; font-weight:300;
+  color:var(--text2); line-height:1;
+}
+.footer-by {
+  font-size:11px; letter-spacing:6px; text-transform:uppercase;
+  color:var(--gold2); margin-top:8px; font-weight:400;
+}
+
+@media(max-width:600px){
+  .section{padding:58px 16px;}
+  .spirits-header,.spirit-row{grid-template-columns:1fr 68px 68px;}
+  .cover-script{letter-spacing:-1px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="corner c-tl">
+    <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 68 L4 4 L68 4" stroke="#9a7b3c" stroke-width=".8" opacity=".35"/>
+      <circle cx="4" cy="4" r="3" stroke="#9a7b3c" stroke-width=".8" opacity=".45"/>
+      <circle cx="4" cy="68" r="1.5" fill="#9a7b3c" opacity=".3"/>
+      <circle cx="68" cy="4" r="1.5" fill="#9a7b3c" opacity=".3"/>
+    </svg>
+  </div>
+  <div class="corner c-tr">
+    <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 68 L4 4 L68 4" stroke="#9a7b3c" stroke-width=".8" opacity=".35"/>
+      <circle cx="4" cy="4" r="3" stroke="#9a7b3c" stroke-width=".8" opacity=".45"/>
+      <circle cx="4" cy="68" r="1.5" fill="#9a7b3c" opacity=".3"/>
+      <circle cx="68" cy="4" r="1.5" fill="#9a7b3c" opacity=".3"/>
+    </svg>
+  </div>
+  <div class="corner c-bl">
+    <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 68 L4 4 L68 4" stroke="#9a7b3c" stroke-width=".8" opacity=".35"/>
+      <circle cx="4" cy="4" r="3" stroke="#9a7b3c" stroke-width=".8" opacity=".45"/>
+      <circle cx="4" cy="68" r="1.5" fill="#9a7b3c" opacity=".3"/>
+      <circle cx="68" cy="4" r="1.5" fill="#9a7b3c" opacity=".3"/>
+    </svg>
+  </div>
+  <div class="corner c-br">
+    <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 68 L4 4 L68 4" stroke="#9a7b3c" stroke-width=".8" opacity=".35"/>
+      <circle cx="4" cy="4" r="3" stroke="#9a7b3c" stroke-width=".8" opacity=".45"/>
+      <circle cx="4" cy="68" r="1.5" fill="#9a7b3c" opacity=".3"/>
+      <circle cx="68" cy="4" r="1.5" fill="#9a7b3c" opacity=".3"/>
+    </svg>
+  </div>
+
+  <div class="cover-content">
+
+    <div class="cover-script">Rhythm</div>
+    <div class="cover-by">by Palmera</div>
+    <div class="cover-divider"><span></span><i></i><span></span></div>
+    <div class="cover-title">Drinks Menu</div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#signature">Signature</a>
+    <a href="#classic">Classic</a>
+    <a href="#mocktails">Mocktails</a>
+    <a href="#spirits">Spirits</a>
+    <a href="#beers">Beers</a>
+    <a href="#wine">Wine</a>
+    <a href="#soft">Soft Drinks</a>
+    <a href="#hot-coffee">Hot Coffee</a>
+    <a href="#cold-coffee">Cold Coffee</a>
+    <a href="#tea">Tea</a>
+    <a href="#cold-drinks">Cold Drinks</a>
+  </div>
+</nav>
+
+<!-- SIGNATURE -->
+<section class="section" id="signature">
+  <div class="section-header">
+    <span class="section-label">Exclusively crafted</span>
+    <h2 class="section-title">Palmera Signature Cocktails</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Berry Breeze</div><div class="item-price">400 TL</div><div class="item-desc">Gin · Wild Berry Purée · Lemon Juice · Vanilla Syrup</div></div>
+  <div class="item"><div class="item-name">Palmera Fuego</div><div class="item-price">400 TL</div><div class="item-desc">Tequila · Triple Sec · Mango Purée · Passion Fruit Purée · Lemon Juice</div></div>
+  <div class="item"><div class="item-name">Fresh Harmony</div><div class="item-price">400 TL</div><div class="item-desc">Gin · Lemon Juice · Cucumber Juice · Saline Solution · Simple Syrup · Strawberry Syrup</div></div>
+  <div class="item"><div class="item-name">Palmera Dream</div><div class="item-price">400 TL</div><div class="item-desc">Gin · Elderflower Liqueur · White Wine · Fruit Punch · Lemon Juice · Wildberry Purée</div></div>
+  <div class="item"><div class="item-name">Ginger Sour</div><div class="item-price">400 TL</div><div class="item-desc">Whiskey · Lemon Juice · Simple Syrup · Ginger Ale</div></div>
+  <div class="item"><div class="item-name">Mango Coconut Frozen</div><div class="item-price">400 TL</div><div class="item-desc">Vodka · Pineapple Juice · Mango Purée · Coconut Syrup · Lemon Juice</div></div>
+  <div class="item"><div class="item-name">Matcha Colada</div><div class="item-price">400 TL</div><div class="item-desc">Rum · Malibu · Coconut Syrup · Milk · Matcha</div></div>
+  <div class="item"><div class="item-name">Golden Cream</div><div class="item-price">400 TL</div><div class="item-desc">Espresso · Vodka · White Chocolate Liqueur · Saline Solution</div></div>
+  <div class="item"><div class="item-name">Tropical Gimlet</div><div class="item-price">400 TL</div><div class="item-desc">Gin · Campari · Safari · Passion Purée · Lemon Juice · Vanilla Syrup</div></div>
+</section>
+
+<!-- CLASSIC -->
+<section class="section" id="classic">
+  <div class="section-header">
+    <span class="section-label">Timeless &amp; refined</span>
+    <h2 class="section-title">Classic Cocktails</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Amaretto Sour</div><div class="item-price">400 TL</div><div class="item-desc">Amaretto · Lemon Juice · Simple Syrup</div></div>
+  <div class="item"><div class="item-name">Margarita</div><div class="item-price">400 TL</div><div class="item-desc">Tequila · Triple Sec · Lime Juice</div></div>
+  <div class="item"><div class="item-name">Old Fashioned</div><div class="item-price">400 TL</div><div class="item-desc">Strong · Smooth · Aromatic</div></div>
+  <div class="item"><div class="item-name">Pina Colada</div><div class="item-price">400 TL</div><div class="item-desc">Rum · Coconut Syrup · Milk · Pineapple Juice</div></div>
+  <div class="item"><div class="item-name">Pornstar Martini</div><div class="item-price">400 TL</div><div class="item-desc">Vodka · Passionfruit Purée · Vanilla Syrup · Prosecco</div></div>
+  <div class="item"><div class="item-name">Aperol Spritz</div><div class="item-price">400 TL</div><div class="item-desc">Aperol · Prosecco · Soda</div></div>
+  <div class="item"><div class="item-name">Mojito</div><div class="item-price">400 TL</div><div class="item-desc">Rum · Lime · Mint · Soda</div></div>
+  <div class="item"><div class="item-name">Negroni</div><div class="item-price">400 TL</div><div class="item-desc">Gin · Sweet Vermouth · Bitter</div></div>
+  <div class="item"><div class="item-name">Espresso Martini</div><div class="item-price">400 TL</div><div class="item-desc">Vodka · Kahlua · Espresso</div></div>
+  <div class="item"><div class="item-name">Whiskey Sour</div><div class="item-price">400 TL</div><div class="item-desc">Whiskey · Lemon Juice · Simple Syrup</div></div>
+  <div class="item"><div class="item-name">Long Island Ice-Tea</div><div class="item-price">400 TL</div><div class="item-desc">Gin · Rum · Vodka · Tequila · Triple Sec · Lemon Juice · Coca-Cola</div></div>
+  <div class="item"><div class="item-name">Tequila Sunrise</div><div class="item-price">400 TL</div><div class="item-desc">Tequila · Orange Juice · Grenadine Syrup</div></div>
+  <div class="item"><div class="item-name">Sex on the Beach</div><div class="item-price">400 TL</div><div class="item-desc">Vodka · Tequila · Peach Liqueur · Orange Juice · Grenadine Syrup</div></div>
+  <div class="item"><div class="item-name">Lynchburg Lemonade</div><div class="item-price">400 TL</div><div class="item-desc">Jack Daniels · Triple Sec · Lemon Juice · Sprite</div></div>
+  <div class="item"><div class="item-name">Cuba Libre</div><div class="item-price">400 TL</div><div class="item-desc">Rum · Lemon Juice · Coca-Cola</div></div>
+  <div class="item"><div class="item-name">Daiquiri</div><div class="item-price">400 TL</div><div class="item-desc">Rum · Lime Juice · Lemon Juice · Simple Syrup</div></div>
+  <div class="item"><div class="item-name">Black Russian</div><div class="item-price">400 TL</div><div class="item-desc">Vodka · Kahlua</div></div>
+  <div class="item"><div class="item-name">White Russian</div><div class="item-price">400 TL</div><div class="item-desc">Vodka · Kahlua · Cream</div></div>
+  <div class="item"><div class="item-name">Dry Martini</div><div class="item-price">400 TL</div><div class="item-desc">Vodka · Dry Vermouth</div></div>
+  <div class="item"><div class="item-name">God Father</div><div class="item-price">400 TL</div><div class="item-desc">Whiskey · Amaretto</div></div>
+</section>
+
+<!-- MOCKTAILS -->
+<section class="section" id="mocktails">
+  <div class="section-header">
+    <span class="section-label">Alcohol-free</span>
+    <h2 class="section-title">Mocktails</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Orange Migrant</div><div class="item-price">350 TL</div><div class="item-desc">Orange Juice · Mango Purée · Vanilla Syrup · Lemon Juice · Mint Leaves</div></div>
+  <div class="item"><div class="item-name">Palmera Paradise</div><div class="item-price">350 TL</div><div class="item-desc">Apple Juice · Lemon Juice · Blue Curaçao</div></div>
+  <div class="item"><div class="item-name">Vanessa Atalanta</div><div class="item-price">350 TL</div><div class="item-desc">Grenadine Syrup · Wild Berry Purée · Lemon Juice · Sprite</div></div>
+  <div class="item"><div class="item-name">Strawberry Ginger</div><div class="item-price">350 TL</div><div class="item-desc">Ginger Ale · Strawberry Syrup · Lemon Juice</div></div>
+</section>
+
+<!-- SPIRITS -->
+<section class="section" id="spirits">
+  <div class="section-header">
+    <span class="section-label">Premium selection</span>
+    <h2 class="section-title">Alcoholic Drinks</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+
+  <p class="cat-label">Vodka</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Ciroc</span><span class="spirit-price">—</span><span class="spirit-price">3 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Absolut</span><span class="spirit-price">380 TL</span><span class="spirit-price">3 800 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Beluga</span><span class="spirit-price">—</span><span class="spirit-price">5 870 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Smirnoff</span><span class="spirit-price">350 TL</span><span class="spirit-price">3 000 TL</span></div>
+
+  <p class="cat-label">Rum</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Captain Morgan</span><span class="spirit-price">250 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Captain Morgan Spiced Gold</span><span class="spirit-price">250 TL</span><span class="spirit-price">2 050 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Bacardi</span><span class="spirit-price">350 TL</span><span class="spirit-price">1 700 TL</span></div>
+
+  <p class="cat-label">Gin</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Beefeater</span><span class="spirit-price">350 TL</span><span class="spirit-price">2 000 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Beefeater Pink</span><span class="spirit-price">—</span><span class="spirit-price">2 000 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Gordons</span><span class="spirit-price">300 TL</span><span class="spirit-price">2 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Bombay</span><span class="spirit-price">350 TL</span><span class="spirit-price">3 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Monkey 47</span><span class="spirit-price">450 TL</span><span class="spirit-price">4 000 TL</span></div>
+
+  <p class="cat-label">Tequila</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Olmeca</span><span class="spirit-price">300 TL</span><span class="spirit-price">2 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Olmeca Gold</span><span class="spirit-price">370 TL</span><span class="spirit-price">3 150 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Don Julio Blanco</span><span class="spirit-price">—</span><span class="spirit-price">3 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Don Julio Raposado</span><span class="spirit-price">—</span><span class="spirit-price">3 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">The Cuervo Silver</span><span class="spirit-price">—</span><span class="spirit-price">3 500 TL</span></div>
+
+  <p class="cat-label">Rakı</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Beylerbeyi Göbek (0,35 L)</span><span class="spirit-price">450 TL</span><span class="spirit-price">1 700 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Beylerbeyi Göbek (0,70 L)</span><span class="spirit-price">450 TL</span><span class="spirit-price">2 300 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Yeni Rakı</span><span class="spirit-price">375 TL</span><span class="spirit-price">2 000 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Yeni Rakı Yeni Seri</span><span class="spirit-price">350 TL</span><span class="spirit-price">1 900 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Tekirdağ</span><span class="spirit-price">350 TL</span><span class="spirit-price">1 900 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Tekirdağ Gold</span><span class="spirit-price">400 TL</span><span class="spirit-price">2 100 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Tekirdağ Göbek</span><span class="spirit-price">400 TL</span><span class="spirit-price">2 100 TL</span></div>
+
+  <p class="cat-label">Cognac</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Martell VS</span><span class="spirit-price">750 TL</span><span class="spirit-price">5 800 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Rémy Martin VSOP</span><span class="spirit-price">1 200 TL</span><span class="spirit-price">10 000 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Hennessy VSOP</span><span class="spirit-price">700 TL</span><span class="spirit-price">5 500 TL</span></div>
+
+  <p class="cat-label">Liqueurs &amp; Aperitifs</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Campari</span><span class="spirit-price">350 TL</span><span class="spirit-price">2 200 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Aperol</span><span class="spirit-price">370 TL</span><span class="spirit-price">2 200 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Kahlua</span><span class="spirit-price">350 TL</span><span class="spirit-price">2 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Malibu</span><span class="spirit-price">300 TL</span><span class="spirit-price">2 550 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Baileys</span><span class="spirit-price">300 TL</span><span class="spirit-price">2 250 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Jägermeister</span><span class="spirit-price">300 TL</span><span class="spirit-price">2 250 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Elderflower</span><span class="spirit-price">250 TL</span><span class="spirit-price">1 300 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Triple Sec</span><span class="spirit-price">250 TL</span><span class="spirit-price">1 300 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Martini Rosso</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Martini Bianco</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Martini Extra Dry</span><span class="spirit-price">325 TL</span><span class="spirit-price">2 000 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Merrys White Chocolate</span><span class="spirit-price">250 TL</span><span class="spirit-price">1 500 TL</span></div>
+
+  <p class="cat-label">Whiskey</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Johnnie Walker Red Label</span><span class="spirit-price">350 TL</span><span class="spirit-price">1 900 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Johnnie Walker Black Label</span><span class="spirit-price">450 TL</span><span class="spirit-price">3 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Johnnie Walker Gold Label</span><span class="spirit-price">—</span><span class="spirit-price">5 800 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Johnnie Walker Blue Label</span><span class="spirit-price">—</span><span class="spirit-price">21 000 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Johnnie Walker 18YO</span><span class="spirit-price">640 TL</span><span class="spirit-price">8 600 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Chivas Regal 12YO</span><span class="spirit-price">450 TL</span><span class="spirit-price">3 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Chivas Regal 18YO</span><span class="spirit-price">780 TL</span><span class="spirit-price">9 700 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Dimple</span><span class="spirit-price">—</span><span class="spirit-price">4 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Royal Salute 21</span><span class="spirit-price">—</span><span class="spirit-price">27 300 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Dalmore</span><span class="spirit-price">800 TL</span><span class="spirit-price">12 000 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Tamnavulin</span><span class="spirit-price">550 TL</span><span class="spirit-price">3 880 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Woodford Reserve</span><span class="spirit-price">650 TL</span><span class="spirit-price">4 420 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Jack Daniels</span><span class="spirit-price">375 TL</span><span class="spirit-price">3 150 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Jameson</span><span class="spirit-price">350 TL</span><span class="spirit-price">2 750 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Jameson Black Barrel</span><span class="spirit-price">750 TL</span><span class="spirit-price">5 250 TL</span></div>
+</section>
+
+<!-- BEERS -->
+<section class="section" id="beers">
+  <div class="section-header">
+    <span class="section-label">Draft &amp; Bottled</span>
+    <h2 class="section-title">Beers</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Becks</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Bud</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Bomonti Filtresiz</div><div class="item-price">210 TL</div></div>
+  <div class="item"><div class="item-name">Carlsberg</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Efes Malt</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Efes Green</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Efes Pilsen</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Guinness</div><div class="item-price">220 TL</div></div>
+  <div class="item"><div class="item-name">Heineken</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Miller</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Sol</div><div class="item-price">215 TL</div></div>
+  <div class="item"><div class="item-name">Tuborg Filtresiz</div><div class="item-price">200 TL</div></div>
+  <div class="item"><div class="item-name">Tuborg Gold</div><div class="item-price">200 TL</div></div>
+</section>
+
+<!-- WINE -->
+<section class="section" id="wine">
+  <div class="section-header">
+    <span class="section-label">Curated cellar</span>
+    <h2 class="section-title">Wine</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <p class="cat-label">Red Wine</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Cielo Pinot Noir</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Cielo Cabernet Sauvignon</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Cielo Merlot</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Cielo Rosso</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Sarafin Shiraz</span><span class="spirit-price">—</span><span class="spirit-price">3 800 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Sarafin Cabernet Sauvignon</span><span class="spirit-price">—</span><span class="spirit-price">3 800 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Sarafin Merlot</span><span class="spirit-price">—</span><span class="spirit-price">3 800 TL</span></div>
+  <p class="cat-label">White Wine</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Cielo Chardonnay</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Cielo Sauvignon Blanc</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Bericanto Sauvignon Blanc</span><span class="spirit-price">400 TL</span><span class="spirit-price">1 950 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Baricanto Pinot Grigio</span><span class="spirit-price">400 TL</span><span class="spirit-price">1 950 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Sarafin Merlo-Cabarnet</span><span class="spirit-price">—</span><span class="spirit-price">3 800 TL</span></div>
+  <p class="cat-label">Rosé &amp; Sparkling</p>
+  <div class="spirits-header"><span>Name</span><span>Glass</span><span>Bottle</span></div>
+  <div class="spirit-row"><span class="spirit-name">Cielo Rosato</span><span class="spirit-price">300 TL</span><span class="spirit-price">1 500 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Sarafin Merlo-Cabarnet Rosé</span><span class="spirit-price">—</span><span class="spirit-price">3 800 TL</span></div>
+  <div class="spirit-row"><span class="spirit-name">Bericanto Prosecco</span><span class="spirit-price">370 TL</span><span class="spirit-price">2 000 TL</span></div>
+</section>
+
+<!-- SOFT DRINKS -->
+<section class="section" id="soft">
+  <div class="section-header">
+    <span class="section-label">Refreshing</span>
+    <h2 class="section-title">Soft Drinks</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Coca Cola</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Cola Zero</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Fanta</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Sprite</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Bitter Lemon</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Ginger Ale</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Tonic</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Soda</div><div class="item-price">130 TL</div></div>
+  <div class="item"><div class="item-name">Fresh Apple Juice</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Fresh Orange Juice</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Apple Juice</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Pineapple Juice</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Greyfurt Juice</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Ice Tea Raspberry</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Ice Tea Watermelon</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Ice Tea Lemon</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Ice Tea Mango</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Ice Tea Peach</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Red Bull</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Red Bull Pink</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Red Bull Sugar Free</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Su 0.33 CL</div><div class="item-price">80 TL</div></div>
+  <div class="item"><div class="item-name">Su 0.75 CL</div><div class="item-price">140 TL</div></div>
+</section>
+
+<!-- HOT COFFEE -->
+<section class="section" id="hot-coffee">
+  <div class="section-header">
+    <span class="section-label">Warm &amp; comforting</span>
+    <h2 class="section-title">Hot Coffee</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Cappuccino</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Americano</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Latte</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Espresso</div><div class="item-price">240 TL</div></div>
+  <div class="item"><div class="item-name">Espresso Macchiato</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Fred Espresso</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Turkish Coffee</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Caramel Latte</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Vanilla Latte</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Mocha</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">White Mocha</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Hot Chocolate</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Matcha Latte</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Chai Tea Latte</div><div class="item-price">280 TL</div></div>
+  <div class="item"><div class="item-name">Strawberry Matcha Latte</div><div class="item-price">280 TL</div></div>
+</section>
+
+<!-- COLD COFFEE -->
+<section class="section" id="cold-coffee">
+  <div class="section-header">
+    <span class="section-label">Chilled &amp; bold</span>
+    <h2 class="section-title">Cold Coffee</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Cold Chocolate</div><div class="item-price">270 TL</div></div>
+  <div class="item"><div class="item-name">Chai Tea Latte</div><div class="item-price">270 TL</div></div>
+  <div class="item"><div class="item-name">Matcha Latte</div><div class="item-price">270 TL</div></div>
+  <div class="item"><div class="item-name">Cappuccino</div><div class="item-price">270 TL</div></div>
+  <div class="item"><div class="item-name">Americano</div><div class="item-price">270 TL</div></div>
+  <div class="item"><div class="item-name">Latte</div><div class="item-price">270 TL</div></div>
+  <div class="item"><div class="item-name">Strawberry Matcha Latte</div><div class="item-price">290 TL</div></div>
+  <div class="item"><div class="item-name">Caramel Latte</div><div class="item-price">290 TL</div></div>
+  <div class="item"><div class="item-name">Vanilla Latte</div><div class="item-price">290 TL</div></div>
+  <div class="item"><div class="item-name">Affagato</div><div class="item-price">290 TL</div></div>
+  <div class="item"><div class="item-name">Mocha</div><div class="item-price">290 TL</div></div>
+  <div class="item"><div class="item-name">White Mocha</div><div class="item-price">290 TL</div></div>
+  <div class="item"><div class="item-name">Spanish Latte</div><div class="item-price">290 TL</div></div>
+</section>
+
+<!-- TEA -->
+<section class="section" id="tea">
+  <div class="section-header">
+    <span class="section-label">Soothing selections</span>
+    <h2 class="section-title">Tea</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <div class="item"><div class="item-name">Turkish Tea</div><div class="item-price">100 TL</div></div>
+  <div class="item"><div class="item-name">English Tea</div><div class="item-price">160 TL</div></div>
+  <div class="item"><div class="item-name">Green Tea</div><div class="item-price">150 TL</div></div>
+  <div class="item"><div class="item-name">Turmeric Tea</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Well-Being Tea</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Berry Punch</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Matcha</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Tropical Green</div><div class="item-price">350 TL</div></div>
+</section>
+
+<!-- COLD DRINKS -->
+<section class="section" id="cold-drinks">
+  <div class="section-header">
+    <span class="section-label">Indulgent &amp; fresh</span>
+    <h2 class="section-title">Cold Drinks</h2>
+    <div class="section-ornament"><span></span><i></i><span></span></div>
+  </div>
+  <p class="cat-label">Milkshakes</p>
+  <div class="item"><div class="item-name">Caramel Milkshake</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Chocolate Milkshake</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Palmera Milkshake</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Strawberry Milkshake</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Vanilla Milkshake</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Banana Milkshake</div><div class="item-price">350 TL</div></div>
+  <p class="cat-label">Smoothies</p>
+  <div class="item"><div class="item-name">Strawberry Smoothie</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Vanilla Smoothie</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Banana Smoothie</div><div class="item-price">350 TL</div></div>
+  <div class="item"><div class="item-name">Chocolate Smoothie</div><div class="item-price">350 TL</div></div>
+  <p class="cat-label">Lemonade</p>
+  <div class="item"><div class="item-name">Lemonade</div><div class="item-price">250 TL</div></div>
+  <div class="item"><div class="item-name">Strawberry Lemonade</div><div class="item-price">280 TL</div></div>
+</section>
+
+<!-- ALLERGEN -->
+<div class="allergen">
+  <p>If you have any dietary restrictions or allergies, please let your server know.</p>
+  <p style="margin-top:6px;">Herhangi bir beslenme kısıtlamanız veya alerjiniz varsa lütfen servis görevlisine bildiriniz.</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-script">Rhythm</div>
+  <div class="footer-by">by Palmera</div>
+</div>
+
+
+</body>
+</html>
